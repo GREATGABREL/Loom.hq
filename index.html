@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loom | Web3 Growth for Founders</title>
+    <style>
+      /* General Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+      body {
+        line-height: 1.6;
+        color: #f5f5f5;
+        background-color: #000;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        background-color: #000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.1rem 0;
+        z-index: 1000;
+        border-bottom: 1px solid #f5f5f5;
+      }
+      .logo img {
+        width: 80px; /* or 100px if 90 is too small */
+        height: auto;
+      }
+
+      nav ul {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+      nav ul li a {
+        transition: color 0.3s;
+      }
+      nav ul li a:hover {
+        color: #ccc;
+      }
+      .cta-button {
+        position: relative;
+        display: inline-block;
+        padding: 0.6rem 1.4rem;
+        background: rgba(0, 0, 0, 0.6);
+        color: #f5f5f5;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 5px;
+        backdrop-filter: blur(10px);
+      }
+
+      .cta-wrapper {
+        position: relative;
+        display: inline-block;
+        padding: 1px;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .cta-wrapper::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(245, 245, 245, 0.9),
+          transparent
+        );
+        animation: glowMove 2.5s linear infinite;
+        pointer-events: none;
+      }
+
+      @keyframes glowMove {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      /* Hamburger Menu */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+      .hamburger div {
+        width: 25px;
+        height: 3px;
+        background: #f5f5f5;
+        transition: all 0.3s;
+      }
+
+      /* Hero Section */
+      #hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        flex-direction: column;
+        background: #000;
+        padding: 2rem;
+      }
+      #hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        color: #f5f5f5;
+        transition: color 0.3s;
+      }
+      #hero h1:hover {
+        color: #ccc;
+      }
+      #hero p {
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+        color: #f5f5f5;
+      }
+      #hero .cta-button {
+        font-size: 1rem;
+      }
+
+      /* Team Section */
+      #team {
+        padding: 2.5rem 0 4rem;
+        background-color: #111;
+        text-align: center;
+      }
+      #team h2 {
+        margin-bottom: 2rem;
+        font-size: 2.5rem;
+        color: #f5f5f5;
+      }
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+      }
+      .team-member {
+        background-color: #1a1a1a;
+        padding: 1rem;
+        border-radius: 10px;
+        transition: transform 0.3s;
+      }
+      .team-member:hover {
+        transform: translateY(-5px);
+      }
+      .team-member img {
+        width: 100%; /* Fill the container width */
+        aspect-ratio: 1 / 1; /* Make it square */
+        object-fit: cover; /* Crop image nicely without stretching */
+        border-radius: 15px; /* Rounded corners */
+        margin-bottom: 1rem;
+      }
+
+      .team-member h3 {
+        margin-bottom: 0.5rem;
+        color: #f5f5f5;
+      }
+      .team-member p {
+        color: #ccc;
+      }
+
+      /* Stats Section */
+      #stats {
+        padding: 4rem 0;
+        background-color: #000;
+        text-align: center;
+      }
+      #stats h2 {
+        margin-bottom: 2rem;
+        font-size: 2.5rem;
+        color: #f5f5f5;
+      }
+      .stats-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 3rem;
+      }
+      .stat-item h3 {
+        font-size: 2rem;
+        color: #f5f5f5;
+        margin-bottom: 0.5rem;
+      }
+      .stat-item p {
+        color: #ccc;
+      }
+
+      /* About Section */
+      #about {
+        padding: 4rem 0;
+        background-color: #111;
+        text-align: center;
+      }
+      #about h2 {
+        margin-bottom: 2rem;
+        font-size: 2.5rem;
+        color: #f5f5f5;
+      }
+      #about p {
+        max-width: 800px;
+        margin: 1rem auto;
+        color: #ccc;
+      }
+
+      /* Services Section */
+      #services {
+        padding: 4rem 0;
+        background-color: #000;
+        text-align: center;
+      }
+      #services h2 {
+        margin-bottom: 2rem;
+        font-size: 2.5rem;
+        color: #f5f5f5;
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+      .service-card {
+        background-color: #1a1a1a;
+        padding: 1.5rem;
+        border-radius: 10px;
+        transition: transform 0.3s;
+      }
+      .service-card:hover {
+        transform: translateY(-5px);
+      }
+      .service-card img {
+        width: 50px;
+        margin-bottom: 1rem;
+        border-radius: 7px;
+      }
+      .service-card h3 {
+        margin-bottom: 0.5rem;
+        color: #f5f5f5;
+      }
+      .service-card p {
+        color: #ccc;
+      }
+
+      /* Footer */
+      footer {
+        padding: 2rem 0;
+        background-color: #111;
+        text-align: center;
+      }
+      .footer-columns {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 2rem;
+      }
+      .footer-col h3 {
+        color: #f5f5f5;
+        margin-bottom: 1rem;
+      }
+      .footer-col p {
+        color: #ccc;
+      }
+      .social-icons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+      }
+      .social-icons img {
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        transition: transform 0.3s;
+      }
+      .social-icons img:hover {
+        transform: scale(1.1);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        nav ul {
+          display: none;
+          flex-direction: column;
+          gap: 1rem;
+          background: #000;
+          position: absolute;
+          top: 60px;
+          right: 0;
+          width: 200px;
+          border-left: 1px solid #f5f5f5;
+          padding: 1rem;
+        }
+        nav ul.show {
+          display: flex;
+        }
+        .hamburger {
+          display: flex;
+        }
+
+        /* Mobile headline adjustment */
+        #hero h1 {
+          font-size: 2rem;
+        }
+        #hero p {
+          font-size: 1rem;
+        }
+      }
+
+      /* Team images responsive scaling */
+      @media (max-width: 1024px) {
+        .team-member img {
+          width: 85%;
+          border-radius: 12px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .team-member img {
+          width: 65%;
+          margin: 0 auto 0.8rem auto;
+          border-radius: 10px;
+          display: block;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .team-member img {
+          width: 55%;
+          margin: 0 auto 0.6rem auto;
+          border-radius: 8px;
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div
+        class="container"
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <div class="logo">
+          <img src="loomhq.jfif" alt="Loom Logo" />
+          <!-- Replace with Loom logo -->
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="hamburger">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+        <div class="cta-wrapper">
+          <a href="#contact" class="cta-button">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+      <div class="container">
+        <h1>Helping Web3 Founders Turn Complex Ideas into Clear Growth</h1>
+        <p>
+          We help your project scale with clarity, strategy, and community
+          driven growth.
+        </p>
+        <div class="cta-wrapper">
+          <a href="https://t.me/loomhq" target="_blank" class="cta-button">Start Growing</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Team Section -->
+    <section id="team">
+      <div class="container">
+        <h2>Core Team</h2>
+        <div class="team-grid">
+          <div class="team-member">
+            <img src="GABREL.jfif" alt="GABREL" />
+            <!-- Replace with GABREL photo -->
+            <h3>GABREL</h3>
+            <p>Founder & CEO</p>
+          </div>
+          <div class="team-member">
+            <img src="eliza.jpg" alt="Advic" />
+            <!-- Replace with Eliza photo -->
+            <h3>Eliza</h3>
+            <p>Frontend Developer</p>
+          </div>
+          <div class="team-member">
+            <img src="mxvpfp.jpg" alt="MXv." />
+            <!-- Replace with MXv. photo -->
+            <h3>MXv.</h3>
+            <p>Motion Graph Video Editor</p>
+          </div>
+          <div class="team-member">
+            <img src="Mira.jpg" alt="Mira" />
+            <!-- Replace with Mira photo -->
+            <h3>Mira</h3>
+            <p>Social Media Marketer</p>
+          </div>
+          <div class="team-member">
+            <img src="valor.jpg" alt="Valor" />
+            <!-- Replace with Valor photo -->
+            <h3>Valor</h3>
+            <p>Content Writer</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats">
+      <div class="container">
+        <h2>Our Impact</h2>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3 class="counter" data-target="500">0</h3>
+            <p>Potential Investors</p>
+          </div>
+          <div class="stat-item">
+            <h3 class="counter" data-target="20">0</h3>
+            <p>Professional Employees</p>
+          </div>
+          <div class="stat-item">
+            <h3 class="counter" data-target="1000">0</h3>
+            <p>Ambassadors & Investors</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="container">
+        <h2>About Loom</h2>
+        <p>
+          Loom is a full service web3 growth partner, helping founders scale
+          their projects with clarity, strategy, and community focused
+          solutions.
+        </p>
+        <p>
+          Our mission is to simplify growth, turn complex products into clear
+          stories, and support founders in achieving sustainable adoption and
+          traction.
+        </p>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+      <div class="container">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <img src="market.PNG" alt="Marketing Icon" />
+            <!-- Replace with service icon -->
+            <h3>Marketing</h3>
+            <p>
+              Attract targeted audiences and drive measurable engagement and
+              growth.
+            </p>
+          </div>
+          <div class="service-card">
+            <img src="advisory.PNG" alt="Advisory Icon" />
+            <!-- Replace with service icon -->
+            <h3>Advisory</h3>
+            <p>
+              Strategic planning, goal setting, and implementation for optimal
+              project growth.
+            </p>
+          </div>
+          <div class="service-card">
+            <img src="kol2.PNG" alt="KOL Management Icon" />
+            <!-- Replace with service icon -->
+            <h3>KOL Management</h3>
+            <p>
+              Backend and frontend support for Key Opinion Leaders to amplify
+              influence.
+            </p>
+          </div>
+          <div class="service-card">
+            <img src="brand.PNG" alt="Branding Icon" />
+            <!-- Replace with service icon -->
+            <h3>Branding & Social Media</h3>
+            <p>
+              Restructure online presence with visually appealing content
+              aligned with your brand.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h3>Loom</h3>
+            <p>&copy; 2025 Loom. All Rights Reserved.</p>
+          </div>
+          <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Email: <a href="mailto:1Loomhq@gmail.com">1loomhq@gmail.com</a></p>
+          </div>
+          <div class="footer-col">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+              <a href="https://x.com/Loomhq" target="_blank"
+                ><img src="twitter.jpg" alt="Twitter Icon"
+              /></a>
+              <a href="https://t.me/loomhq" target="_blank"
+                ><img src="telegram.jpg" alt="Telegram Icon"
+              /></a>
+              <a href="https://discord.gg/CJUwC7EQ" target="_blank"
+                ><img src="discord.jpg" alt="Discord Icon"
+              /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Stats counter animation
+      const counters = document.querySelectorAll(".counter");
+      const speed = 200;
+
+      counters.forEach((counter) => {
+        const updateCount = () => {
+          const target = +counter.getAttribute("data-target");
+          const count = +counter.innerText;
+          const increment = target / speed;
+
+          if (count < target) {
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(updateCount, 20);
+          } else {
+            counter.innerText = target;
+          }
+        };
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                updateCount();
+                observer.unobserve(counter);
+              }
+            });
+          },
+          { threshold: 0.5 }
+        );
+        observer.observe(counter);
+      });
+
+      // Hamburger toggle
+      const hamburger = document.querySelector(".hamburger");
+      const navMenu = document.querySelector("nav ul");
+      hamburger.addEventListener("click", () => {
+        navMenu.classList.toggle("show");
+      });
+
+      // CTA Button Border Animation
+      const buttons = document.querySelectorAll(".cta-button");
+      const glowButtons = document.querySelectorAll(".cta-button");
+
+      glowButtons.forEach((button) => {
+        let position = -100;
+
+        setInterval(() => {
+          position += 2;
+          if (position > 100) position = -100;
+
+          button.style.setProperty("--glow-position", position + "%");
+
+          button.style.setProperty("background-position", position + "% 0");
+
+          button.querySelector("::before");
+        }, 30);
+      });
+    </script>
+  </body>
+</html>
