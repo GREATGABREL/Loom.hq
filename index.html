@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Loom | Web3 Growth for Founders</title>
+    <title>Loom | WEB3 Growth for Founders</title>
+    <link rel="icon" type="image/png" href="loomhq.jfif" />
     <style>
       /* General Reset */
       * {
@@ -17,12 +18,10 @@
         color: #f5f5f5;
         background-color: #000;
       }
-
       a {
         text-decoration: none;
         color: inherit;
       }
-
       .container {
         width: 90%;
         max-width: 1200px;
@@ -35,48 +34,61 @@
         top: 0;
         width: 100%;
         background-color: #000;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0.1rem 0;
         z-index: 1000;
         border-bottom: 1px solid #f5f5f5;
+        padding-bottom: 2px;
       }
+
       .logo img {
-        width: 80px; /* or 100px if 90 is too small */
-        height: auto;
+        height: 60px;
+        width: auto;
+        display: block;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
       }
 
       nav ul {
         display: flex;
-        gap: 2rem;
+        gap: 1.8rem;
         list-style: none;
+        align-items: center;
       }
+
       nav ul li a {
         transition: color 0.3s;
+        font-size: 0.95rem;
+        line-height: 1;
       }
       nav ul li a:hover {
         color: #ccc;
       }
       .cta-button {
         position: relative;
-        display: inline-block;
-        padding: 0.6rem 1.4rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.55rem 1.4rem;
         background: rgba(0, 0, 0, 0.6);
         color: #f5f5f5;
         font-weight: 600;
-        text-decoration: none;
         border-radius: 5px;
         backdrop-filter: blur(10px);
+        z-index: 1;
       }
 
       .cta-wrapper {
         position: relative;
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         padding: 1px;
         border-radius: 6px;
         overflow: hidden;
       }
+
       .cta-wrapper::before {
         content: "";
         position: absolute;
@@ -91,7 +103,6 @@
         animation: glowMove 2.5s linear infinite;
         pointer-events: none;
       }
-
       @keyframes glowMove {
         0% {
           transform: translateX(-100%);
@@ -105,9 +116,12 @@
       .hamburger {
         display: none;
         flex-direction: column;
+        justify-content: center;
+        height: 100%;
         cursor: pointer;
         gap: 5px;
       }
+
       .hamburger div {
         width: 25px;
         height: 3px;
@@ -176,7 +190,6 @@
         border-radius: 15px; /* Rounded corners */
         margin-bottom: 1rem;
       }
-
       .team-member h3 {
         margin-bottom: 0.5rem;
         color: #f5f5f5;
@@ -303,31 +316,49 @@
       /* Responsive */
       @media (max-width: 768px) {
         nav ul {
-          display: none;
-          flex-direction: column;
-          gap: 1rem;
-          background: #000;
           position: absolute;
           top: 60px;
           right: 0;
-          width: 200px;
+          width: 180px;
+          flex-direction: column;
+          gap: 0.8rem;
+          background-color: #000;
           border-left: 1px solid #f5f5f5;
-          padding: 1rem;
+          padding: 0.8rem;
+          display: none;
         }
+
         nav ul.show {
           display: flex;
         }
+
         .hamburger {
           display: flex;
         }
 
-        /* Mobile headline adjustment */
-        #hero h1 {
-          font-size: 2rem;
+        .cta-wrapper {
+          margin-left: 0;
+          margin-top: 0.5rem;
         }
-        #hero p {
-          font-size: 1rem;
-        }
+      }
+
+      #hero .cta-wrapper {
+        margin: 0 auto;
+      }
+
+      /* nav ul.show {
+        display: flex;
+      }
+      .hamburger {
+        display: flex;
+      }  */
+
+      /* Mobile headline adjustment */
+      #hero h1 {
+        font-size: 2rem;
+      }
+      #hero p {
+        font-size: 1rem;
       }
 
       /* Team images responsive scaling */
@@ -337,7 +368,6 @@
           border-radius: 12px;
         }
       }
-
       @media (max-width: 768px) {
         .team-member img {
           width: 65%;
@@ -346,7 +376,6 @@
           display: block;
         }
       }
-
       @media (max-width: 480px) {
         .team-member img {
           width: 55%;
@@ -355,19 +384,21 @@
           display: block;
         }
       }
+
+      /* Navbar container alignment */
+      header .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+        padding: 0 1rem;
+      }
     </style>
   </head>
   <body>
     <!-- Header -->
     <header>
-      <div
-        class="container"
-        style="
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-        "
-      >
+      <div class="container">
         <div class="logo">
           <img src="loomhq.jfif" alt="Loom Logo" />
           <!-- Replace with Loom logo -->
@@ -391,21 +422,21 @@
         </div>
       </div>
     </header>
-
     <!-- Hero Section -->
     <section id="hero">
       <div class="container">
-        <h1>Helping Web3 Founders Turn Complex Ideas into Clear Growth</h1>
+        <h1>Helping WEB3 Founders Turn Complex Ideas Into Clear Growth</h1>
         <p>
           We help your project scale with clarity, strategy, and community
           driven growth.
         </p>
         <div class="cta-wrapper">
-          <a href="https://t.me/loomhq" target="_blank" class="cta-button">Start Growing</a>
+          <a href="https://t.me/loomhq" target="_blank" class="cta-button"
+            >Start Growing</a
+          >
         </div>
       </div>
     </section>
-
     <!-- Core Team Section -->
     <section id="team">
       <div class="container">
@@ -444,7 +475,6 @@
         </div>
       </div>
     </section>
-
     <!-- Stats Section -->
     <section id="stats">
       <div class="container">
@@ -465,7 +495,6 @@
         </div>
       </div>
     </section>
-
     <!-- About Section -->
     <section id="about">
       <div class="container">
@@ -482,7 +511,6 @@
         </p>
       </div>
     </section>
-
     <!-- Services Section -->
     <section id="services">
       <div class="container">
@@ -527,7 +555,6 @@
         </div>
       </div>
     </section>
-
     <!-- Footer -->
     <footer id="contact">
       <div class="container">
@@ -538,7 +565,9 @@
           </div>
           <div class="footer-col">
             <h3>Contact</h3>
-            <p>Email: <a href="mailto:1Loomhq@gmail.com">1loomhq@gmail.com</a></p>
+            <p>
+              Email: <a href="mailto:1Loomhq@gmail.com">1loomhq@gmail.com</a>
+            </p>
           </div>
           <div class="footer-col">
             <h3>Follow Us</h3>
@@ -557,7 +586,6 @@
         </div>
       </div>
     </footer>
-
     <script>
       // Stats counter animation
       const counters = document.querySelectorAll(".counter");
